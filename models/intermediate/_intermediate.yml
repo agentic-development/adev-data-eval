@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_orders_pivoted_to_payments
+    description: Order-level payment breakdown by method
+    columns:
+      - name: order_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: credit_card_amount
+        description: Total credit card payments for this order
+      - name: bank_transfer_amount
+        description: Total bank transfer payments for this order
+      - name: gift_card_amount
+        description: Total gift card payments for this order
+      - name: total_amount
+        description: Sum of all payments for this order
+
+  - name: int_customer_order_history
+    description: Aggregated order history per customer
+    columns:
+      - name: customer_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: first_order_date
+        description: Date of customer's first order
+      - name: most_recent_order_date
+        description: Date of customer's most recent order
+      - name: number_of_orders
+        description: Total number of orders placed
+      - name: lifetime_value
+        description: Total spent on completed orders in dollars

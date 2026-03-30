@@ -1,0 +1,11 @@
+adev_data_eval:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: target/dev.duckdb
+      threads: 4
+    prod:
+      type: duckdb
+      path: target/prod.duckdb
+      threads: 4

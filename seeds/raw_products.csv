@@ -1,0 +1,21 @@
+id,name,category,price_cents,created_at
+1,Wireless Mouse,electronics,2999,2024-01-01
+2,USB-C Hub,electronics,4999,2024-01-01
+3,Mechanical Keyboard,electronics,8999,2024-01-01
+4,Monitor Stand,accessories,3499,2024-01-01
+5,Laptop Sleeve,accessories,2499,2024-01-01
+6,Webcam HD,electronics,5999,2024-01-15
+7,Desk Lamp,accessories,4499,2024-01-15
+8,Notebook Set,stationery,1299,2024-02-01
+9,Pen Pack,stationery,899,2024-02-01
+10,Sticky Notes,stationery,499,2024-02-01
+11,Headphones,electronics,12999,2024-03-01
+12,Mouse Pad XL,accessories,1999,2024-03-01
+13,Cable Organizer,accessories,1499,2024-03-01
+14,Phone Stand,accessories,1999,2024-04-01
+15,Screen Protector,accessories,999,2024-04-01
+16,Bluetooth Speaker,electronics,6999,2024-05-01
+17,Desk Organizer,accessories,2999,2024-05-01
+18,Planner 2025,stationery,1899,2024-06-01
+19,Ergonomic Chair Pad,accessories,4999,2024-07-01
+20,Portable Charger,electronics,3999,2024-08-01

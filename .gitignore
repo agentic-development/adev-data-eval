@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Great Expectations
+great_expectations/uncommitted/
+great_expectations/checkpoints/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+.user.yml

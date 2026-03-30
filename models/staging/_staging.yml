@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned customer data with standardized column names
+    columns:
+      - name: customer_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: Customer first name
+        tests:
+          - not_null
+      - name: last_name
+        description: Customer last name
+        tests:
+          - not_null
+      - name: email
+        description: Customer email address (nullable)
+      - name: created_at
+        description: Account creation date
+        tests:
+          - not_null
+      - name: country
+        description: Two-letter country code
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: Cleaned order data with amounts converted to dollars
+    columns:
+      - name: order_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to stg_customers
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: order_date
+        description: Date the order was placed
+        tests:
+          - not_null
+      - name: order_status
+        description: Current order status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['placed', 'shipped', 'completed', 'returned']
+      - name: order_total
+        description: Order total in dollars
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: Cleaned product catalog with prices in dollars
+    columns:
+      - name: product_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Product display name
+        tests:
+          - not_null
+      - name: category
+        description: Product category
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['electronics', 'accessories', 'stationery']
+      - name: price
+        description: Unit price in dollars
+        tests:
+          - not_null
+
+  - name: stg_payments
+    description: Cleaned payment data with amounts in dollars
+    columns:
+      - name: payment_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Foreign key to stg_orders
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: payment_method
+        description: Payment method used
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['credit_card', 'bank_transfer', 'gift_card']
+      - name: amount
+        description: Payment amount in dollars
+        tests:
+          - not_null

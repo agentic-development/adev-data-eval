@@ -1,0 +1,32 @@
+name: adev_data_eval
+version: '1.0.0'
+config-version: 2
+
+profile: adev_data_eval
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+seeds:
+  adev_data_eval:
+    +schema: raw
+
+models:
+  adev_data_eval:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
